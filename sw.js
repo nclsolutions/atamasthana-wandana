@@ -1,4 +1,4 @@
-const CACHE = "atamasthana-wandana-v3";
+const CACHE = "atamasthana-wandana-v4";
 const BASE = self.registration.scope;
 const ASSETS = [
   BASE,
@@ -12,7 +12,14 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(ASSETS.map(async asset => {
+      const response = await fetch(new Request(asset, { cache: "reload" }));
+      if (!response.ok) throw new Error(`Failed to cache app asset: ${asset}`);
+      await cache.put(asset, response);
+    }));
+  })());
   self.skipWaiting();
 });
 
