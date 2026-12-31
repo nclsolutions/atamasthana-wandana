@@ -1,0 +1,12 @@
+node_modules/
+_site/
+.env
+.env.*
+!.env.example
+
+# Unused Carrom Clash scaffolding
+app.js
+styles.css
+server.js
+package.json
+package-lock.json

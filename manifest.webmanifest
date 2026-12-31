@@ -1,0 +1,17 @@
+{
+  "name": "අටමස්ථාන වන්දනා",
+  "short_name": "අටමස්ථාන",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101630",
+  "theme_color": "#101630",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./assets/atamasthana-wandana.jpeg",
+      "sizes": "any",
+      "type": "image/jpeg"
+    }
+  ]
+}
