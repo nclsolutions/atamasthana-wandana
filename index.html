@@ -61,7 +61,14 @@ h2{color:#ffdc85;font-size:18px}
   <h2>අනුරාධපුර අටමස්ථාන වන්දනා</h2>
   <p>බස් රථයෙන් පූජනීය ස්ථාන අටට ගොස්, මල් පූජා කර වඳින්න. එක් එක් ස්ථානයේ ඉතිහාසය අසන්න.</p>
   <p>වම් කවය: ඇවිදීම &nbsp;•&nbsp; තිරය ඇදීම: වටපිට හා උඩ බැලීම &nbsp;•&nbsp; රන්වන් බොත්තම: ක්‍රියා</p>
-  <div class="row"><button id="go" class="gold">වන්දනාව අරඹන්න</button><button id="reset">මුල සිට</button></div>
+  <div class="row"><button id="go" class="gold">වන්දනාව අරඹන්න</button><button id="reset">මුල සිට</button><button id="installApp" class="gold">📲 App එක Install කරන්න</button></div>
+</div></div>
+
+<div id="installHelp" class="panel"><div class="card">
+  <h2>📲 App එක Home Screen එකට එක් කරන්න</h2>
+  <p>Android (Chrome): ⋮ මෙනුව → Install app හෝ Add to Home screen තෝරන්න.</p>
+  <p>iPhone/iPad (Safari): Share → Add to Home Screen → Add තෝරන්න.</p>
+  <div class="row"><button id="installHelpClose">වසන්න</button></div>
 </div></div>
 
 <div id="hist" class="panel"><div class="card">
@@ -526,7 +533,7 @@ function speak(text){
 let running=false,busy=0,yaw=0,pitch=.12,ride=null;
 const say=t=>$('msg').textContent=t;
 const show=(id,on)=>$(id).style.display=on?'flex':'none';
-const open=()=>['start','hist','map','shop'].some(i=>$(i).style.display==='flex');
+const open=()=>['start','installHelp','hist','map','shop'].some(i=>$(i).style.display==='flex');
 function hud(){
   const got=done.includes(SITES[site].id);
   $('goal').textContent=(done.length===8?'අටමස්ථානම වන්දනා කළා 🙏':got?'✅ වන්දනා කළා. සිතියමෙන් ඊළඟ තැන තෝරන්න':offered?'වඳින්න':flw<3?'මල් කඩෙන් මල් වට්ටියක් ගන්න • 👛 රු. '+wallet:'මල් ආසනයට මල් පූජා කරන්න')+' • '+done.length+'/8';
@@ -752,6 +759,31 @@ function loop(){
 setTime(false);load(1);show('start',true);loop();
 </script>
 <script>
+let installPrompt = null;
+const installButton = $('installApp');
+const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (isInstalled()) installButton.hidden = true;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  installButton.hidden = true;
+});
+installButton.onclick = async () => {
+  if (!installPrompt) {
+    show('installHelp', true);
+    return;
+  }
+  const prompt = installPrompt;
+  installPrompt = null;
+  await prompt.prompt();
+  const choice = await prompt.userChoice;
+  if (choice.outcome === 'accepted' || isInstalled()) installButton.hidden = true;
+};
+$('installHelpClose').onclick = () => show('installHelp', false);
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });

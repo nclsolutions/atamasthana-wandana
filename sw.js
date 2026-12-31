@@ -1,4 +1,4 @@
-const CACHE = "atamasthana-wandana-v4";
+const CACHE = "atamasthana-wandana-v5";
 const BASE = self.registration.scope;
 const ASSETS = [
   BASE,
