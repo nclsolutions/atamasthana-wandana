@@ -1,10 +1,14 @@
-const CACHE = "atamasthana-wandana-v1";
+const CACHE = "atamasthana-wandana-v2";
 const BASE = self.registration.scope;
 const ASSETS = [
   BASE,
   new URL("index.html", BASE).href,
   new URL("manifest.webmanifest", BASE).href,
-  new URL("assets/atamasthana-wandana.jpeg", BASE).href
+  new URL("assets/atamasthana-wandana.jpeg", BASE).href,
+  new URL("assets/apple-touch-icon.png", BASE).href,
+  new URL("assets/icon-192.png", BASE).href,
+  new URL("assets/icon-512.png", BASE).href,
+  new URL("assets/icon-maskable-512.png", BASE).href
 ];
 
 self.addEventListener("install", event => {
